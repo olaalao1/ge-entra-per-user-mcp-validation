@@ -1,0 +1,4 @@
+{"name":"projects/PROJECT_ID/policies/discoveryengine.managed.allowedEgressFqdns",
+ "spec":{"rules":[{"enforce":true,"parameters":{
+   "allowedEgressFqdns":["login.microsoftonline.com","SERVICE-PROJECT_NUMBER.us-central1.run.app"],
+   "enforcedProjects":[]}}]}}

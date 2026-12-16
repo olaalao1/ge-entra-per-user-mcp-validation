@@ -1,0 +1,2 @@
+fastmcp==4.2.7
+uvicorn>=0.34

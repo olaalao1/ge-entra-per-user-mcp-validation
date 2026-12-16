@@ -1,0 +1,12 @@
+# REQUIRED: without a REQUEST_AUTHZ policy a new gateway denies all egress (default_denied).
+# gcloud service-extensions authz-extensions import trustzone-agw-iap-ext \
+#   --source=infra/iap-authz-extension.yaml --location=us-central1 --project=PROJECT_ID
+# DRY_RUN = IAP evaluates and logs but does not enforce. Switch to enforced mode with
+# IAP / Unified Access Policies for production.
+name: projects/PROJECT_ID/locations/us-central1/authzExtensions/trustzone-agw-iap-ext
+service: iap.googleapis.com
+failOpen: true
+timeout: 5s
+metadata:
+  iapPolicyVersion: V1
+  iamEnforcementMode: DRY_RUN

@@ -1,0 +1,10 @@
+# gcloud beta network-services agent-gateways import trustzone-agw \
+#   --source=infra/agent-gateway.yaml --location=us-central1 --project=PROJECT_ID
+# Google-managed egress gateway, no PSC / private networking (public MCP endpoint).
+name: projects/PROJECT_ID/locations/us-central1/agentGateways/trustzone-agw
+protocols:
+- MCP
+googleManaged:
+  governedAccessPath: AGENT_TO_ANYWHERE
+registries:
+- //agentregistry.googleapis.com/projects/PROJECT_ID/locations/us-central1

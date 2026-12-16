@@ -1,0 +1,12 @@
+# gcloud network-security authz-policies import trustzone-agw-iap-authz \
+#   --source=infra/iap-authz-policy.yaml --location=us-central1 --project=PROJECT_ID
+name: projects/PROJECT_ID/locations/us-central1/authzPolicies/trustzone-agw-iap-authz
+action: CUSTOM
+policyProfile: REQUEST_AUTHZ
+customProvider:
+  authzExtension:
+    resources:
+    - projects/PROJECT_NUMBER/locations/us-central1/authzExtensions/trustzone-agw-iap-ext
+target:
+  resources:
+  - projects/PROJECT_NUMBER/locations/us-central1/agentGateways/trustzone-agw
