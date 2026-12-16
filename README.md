@@ -177,34 +177,6 @@ Other observations:
 
 ---
 
-## Lessons learned (things that cost us time)
-
-1. **A new Agent Gateway denies all egress until you attach a REQUEST_AUTHZ policy.**
-   - Symptom: gateway logs show `enforcedGatewaySecurityPolicy … default_denied`, even for
-     hosts registered in Agent Registry.
-   - Fix: an IAP authz extension (metadata requires `iapPolicyVersion`) plus an authz policy that
-     targets the gateway. See `infra/iap-authz-*.yaml`. Creating the policy takes 3–5 minutes.
-2. **The connector's OAuth token exchange also goes through the Agent Gateway.**
-   - Symptom: Gemini Enterprise shows *"The OAuth token endpoint returned a response that is not
-     JSON. HTTP status: 403"*.
-   - Fix: register `https://login.microsoftonline.com` in the same Agent Registry and add it to
-     `allowedEgressFqdns`.
-3. **Two org policies gate custom MCP connectors:**
-   - `discoveryengine.managed.disableCustomMcpServerConnector` (override to `enforce: false`),
-   - `discoveryengine.managed.allowedEgressFqdns` (list the MCP host and the IdP host).
-4. **Location mapping:** a Gemini Enterprise app in `global` or `us` needs the gateway **and**
-   registry in `us-central1`; `eu` needs `europe-west1`.
-5. **Entra v2 tokens use the client-ID GUID as `aud`, not the `api://` URI.** Set
-   `accessTokenAcceptedVersion: 2` on the API app, and request the full-URI scope
-   (`api://<id>/mcp.invoke`).
-6. **Cloud Run source deploys in a fresh project** can fail silently with buildpacks, and need
-   `roles/run.builder` on the default compute service account. A plain Dockerfile is the reliable
-   route.
-7. **Licensing:** a fresh project may show "free trial ended" if the billing account or org
-   already used its Gemini Enterprise trial.
-
----
-
 ## Reproduce it
 
 **Prerequisites**
