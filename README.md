@@ -157,7 +157,7 @@ endpoint that:
 | 2 | **Per-user OAuth** against the customer's IdP (Entra): confidential client, PKCE, `offline_access`, admin consent | ✅ Pass | First use shows Authorize → Entra popup → connected per user |
 | 3 | IdP **JWT reaches the server unchanged** on every MCP request, with the configured audience | ✅ Pass | Valid Entra v2 JWT (`aud` = MCP API, `scp` = `mcp.invoke`) on `initialize`, `notifications/initialized`, `tools/list`, `tools/call` |
 | 4 | **No fallback credential** (no service account, agent identity, API key, or placeholder) | ✅ Pass | All 8 negative tests refused with 401 (see below). Nothing reached the server before consent. After 401s, Gemini Enterprise retried only with the user's own token. |
-| 5 | **Refresh on expiry**: on `401 error="invalid_token"`, refresh and retry once | ❌ Gap | Gemini Enterprise retried 5× in about 10 s with the **same** token. **No call** to the token endpoint. |
+| 5 | **Refresh on expiry**: on `401 error="invalid_token"`, refresh and retry once | 🟡 Partial | ✅ **Natural expiry:** after the token expired, Gemini Enterprise silently used its refresh token (token-endpoint call through Agent Gateway, HTTP 200) and sent a **new** token, with no re-consent. ❌ **Early server rejection:** on a 401 for a still-unexpired token, it retried 5× in about 10 s with the **same** token and made no token-endpoint call. |
 | 6 | **Server messages reach the user** | 🟡 Partial | ✅ MCP tool errors (receipt ID, approval link) were shown verbatim (links wrapped in a Google redirect). ❌ HTTP 401/409 response bodies were not shown; the tools just disappeared. |
 
 Negative test suite (`tests/test_negative.py`), all **401**:
